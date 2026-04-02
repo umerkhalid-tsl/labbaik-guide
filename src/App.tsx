@@ -180,29 +180,35 @@ function AppShell() {
 
       {/* Bottom Navigation Island */}
       <nav className="fixed bottom-0 inset-x-0 z-50 px-5 pb-safe">
-        <div className="nav-island rounded-[2rem] px-3 py-3 mb-3 flex items-center justify-around">
-          {navItems.map((item) => (
-            <NavLink
-              key={item.path}
-              to={item.path}
-              end={item.exact}
-              id={`nav-${item.path.replace('/', '') || 'home'}`}
-              className={({ isActive }) =>
-                cn(
-                  'flex flex-col items-center gap-1.5 px-3 py-2 rounded-2xl transition-all duration-300 min-w-[52px]',
-                  isActive ? 'text-white bg-emerald shadow-lg shadow-emerald/20' : 'text-gray-400 hover:text-emerald hover:bg-emerald/5'
-                )
-              }
-            >
-              {item.icon}
-              <span className={cn(
-                'text-[9px] font-black uppercase tracking-widest leading-none',
-                isUrdu ? 'font-urdu text-[10px] tracking-normal' : ''
-              )}>
-                {item.label}
-              </span>
-            </NavLink>
-          ))}
+        <div className="nav-island rounded-[2rem] px-3 py-3 mb-3 flex flex-col items-center gap-2">
+          <div className="w-full flex items-center justify-around">
+            {navItems.map((item) => (
+              <NavLink
+                key={item.path}
+                to={item.path}
+                end={item.exact}
+                id={`nav-${item.path.replace('/', '') || 'home'}`}
+                className={({ isActive }) =>
+                  cn(
+                    'flex flex-col items-center gap-1.5 px-3 py-2 rounded-2xl transition-all duration-300 min-w-[52px]',
+                    isActive ? 'text-white bg-emerald shadow-lg shadow-emerald/20' : 'text-gray-400 hover:text-emerald hover:bg-emerald/5'
+                  )
+                }
+              >
+                {item.icon}
+                <span className={cn(
+                  'text-[9px] font-black uppercase tracking-widest leading-none',
+                  isUrdu ? 'font-urdu text-[10px] tracking-normal' : ''
+                )}>
+                  {item.label}
+                </span>
+              </NavLink>
+            ))}
+          </div>
+          <div className="flex items-center gap-2 opacity-30 text-[7px] font-black uppercase tracking-[0.2em] text-emerald pb-1">
+            <span className="w-1 h-1 rounded-full bg-gold/50" />
+            <span className="font-urdu text-[9px] tracking-normal pt-0.5">طالبِ دعا عمر</span>
+          </div>
         </div>
       </nav>
     </div>
