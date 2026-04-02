@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Search, Heart, Play, Pause, Bookmark, Share2 } from 'lucide-react'
@@ -9,6 +9,64 @@ import { cn } from '../lib/utils'
 const DuaCard = ({ dua, isUrdu }: { dua: Dua, isUrdu: boolean }) => {
   const [isPlaying, setIsPlaying] = useState(false)
   const [isBookmarked, setIsBookmarked] = useState(false)
+  const [audio, setAudio] = useState<HTMLAudioElement | null>(null)
+
+  useEffect(() => {
+    if (dua.audio) {
+      const audioObj = new Audio(dua.audio)
+      audioObj.onended = () => setIsPlaying(false)
+      setAudio(audioObj)
+      return () => {
+        audioObj.pause()
+        audioObj.src = ''
+      }
+    }
+  }, [dua.audio])
+
+  const toggleAudio = () => {
+    if (!audio) {
+      // Fallback: If no audio file, we could use speech synthesis or just alert
+      if ('speechSynthesis' in window && dua.arabic) {
+        if (isPlaying) {
+          window.speechSynthesis.cancel()
+          setIsPlaying(false)
+        } else {
+          const utterance = new SpeechSynthesisUtterance(dua.arabic)
+          utterance.lang = 'ar-SA'
+          utterance.onend = () => setIsPlaying(false)
+          window.speechSynthesis.speak(utterance)
+          setIsPlaying(true)
+        }
+      }
+      return
+    }
+
+    if (isPlaying) {
+      audio.pause()
+    } else {
+      audio.play().catch(console.error)
+    }
+    setIsPlaying(!isPlaying)
+  }
+
+  const handleShare = async () => {
+    const shareData = {
+      title: isUrdu ? dua.title_ur : dua.title_en,
+      text: `${isUrdu ? dua.title_ur : dua.title_en}\n\n${dua.arabic}\n\n${isUrdu ? dua.translation_ur : dua.translation_en}`,
+      url: window.location.href
+    }
+
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData)
+      } else {
+        await navigator.clipboard.writeText(`${shareData.text}\n\n${shareData.url}`)
+        alert(isUrdu ? 'متن کاپی کر لیا گیا ہے' : 'Text copied to clipboard')
+      }
+    } catch (err) {
+      console.error('Error sharing:', err)
+    }
+  }
 
   return (
     <motion.div 
@@ -50,7 +108,7 @@ const DuaCard = ({ dua, isUrdu }: { dua: Dua, isUrdu: boolean }) => {
 
       <div className="flex items-center justify-between pt-4 border-t border-gray-50">
         <button 
-          onClick={() => setIsPlaying(!isPlaying)}
+          onClick={toggleAudio}
           className="flex items-center gap-3 px-8 py-3.5 bg-emerald text-white font-black uppercase tracking-[0.2em] text-[10px] rounded-2xl shadow-xl shadow-emerald/20 hover:scale-105 transition-all active:scale-95"
         >
           {isPlaying ? <Pause size={16} fill="white" /> : <Play size={16} fill="white" />}
@@ -58,7 +116,10 @@ const DuaCard = ({ dua, isUrdu }: { dua: Dua, isUrdu: boolean }) => {
         </button>
         
         <div className="flex gap-2">
-           <button className="w-12 h-12 rounded-2xl bg-gray-50 text-gray-400 hover:text-emerald hover:bg-emerald/5 transition-all flex items-center justify-center">
+           <button 
+            onClick={handleShare}
+            className="w-12 h-12 rounded-2xl bg-gray-50 text-gray-400 hover:text-emerald hover:bg-emerald/5 transition-all flex items-center justify-center"
+           >
             <Share2 size={20} strokeWidth={2} />
           </button>
         </div>
