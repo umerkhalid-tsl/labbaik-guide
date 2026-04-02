@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  --color-emerald: #064E3B; /* Slightly deeper emerald */
+  --color-gold: #B45309; /* Richer amber/gold */
+  --color-ivory: #F9FAFB; /* Clean off-white */
+  
+  --font-urdu: "Noto Nastaliq Urdu", serif;
+  --font-arabic: "Amiri", "Noto Naskh Arabic", serif;
+  --font-sans: "Outfit", "Inter", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-ivory text-slate-800 font-sans antialiased selection:bg-emerald/10;
+  }
+}
+
+:root {
+  --primary: #064E3B;
+  --accent: #B45309;
+  --bg-soft: #F9FAFB;
+}
+
+/* Modern Glassmorphism */
+.glass {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Floating Navigation Island */
+.nav-island {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(6, 78, 59, 0.08);
+  box-shadow: 0 8px 32px 0 rgba(6, 78, 59, 0.05);
+}
+
+/* Premium Card Shadows */
+.card-shadow {
+  box-shadow: 
+    0 1px 3px rgba(0,0,0,0.02),
+    0 10px 20px -5px rgba(6, 78, 59, 0.04),
+    0 4px 6px -2px rgba(6, 78, 59, 0.02);
+}
+
+.card-shadow:hover {
+  box-shadow: 
+    0 1px 3px rgba(0,0,0,0.02),
+    0 20px 25px -5px rgba(6, 78, 59, 0.07),
+    0 10px 10px -5px rgba(6, 78, 59, 0.03);
+}
+
+/* Typography Enhancements */
+.font-urdu {
+  font-family: var(--font-urdu);
+  line-height: 2.4;
+  letter-spacing: 0.01em;
+}
+
+.font-arabic {
+  font-family: var(--font-arabic);
+  direction: rtl;
+  line-height: 1.8;
+}
+
+/* Custom Utilities */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Animation Background */
+.bg-mesh {
+  background-color: #F9FAFB;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(6, 78, 59, 0.03) 0, transparent 50%), 
+    radial-gradient(at 50% 0%, rgba(212, 175, 55, 0.02) 0, transparent 50%), 
+    radial-gradient(at 100% 0%, rgba(6, 78, 59, 0.03) 0, transparent 50%);
+}
+
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
