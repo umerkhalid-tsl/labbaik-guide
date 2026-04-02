@@ -10,12 +10,15 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'mask-icon.svg'],
+      includeAssets: ['favicon.ico', 'apple-touch-icon.png'],
       manifest: {
         name: 'Labbaik - Hajj & Umrah Guide',
         short_name: 'Labbaik',
         description: 'Comprehensive Hajj & Umrah training platform for Pakistani users.',
-        theme_color: '#065f46',
+        theme_color: '#064E3B',
+        background_color: '#F9FAFB',
+        display: 'standalone',
+        orientation: 'portrait',
         icons: [
           {
             src: 'pwa-192x192.png',
